@@ -17,6 +17,7 @@ fi
 USERNAME="usuario_novo"
 SENHA_TEMP_INICIAL="Defina uma senha aqui"
 SSH_PORT="22" # Mude se quiser uma porta diferente
+MUDAR_SENHA_PRIMEIRO_LOGIN="no" # yes para mudar no para manter senha
 
 # Atribua seu servidor NTP se tiver
 #Formato: 185.255.13.2 ou URL"
@@ -295,7 +296,11 @@ if id "$USERNAME" &>/dev/null; then
 else
     useradd -m -s /bin/bash "$USERNAME"
     echo "$USERNAME:$SENHA_TEMP_INICIAL" | chpasswd
-    chage -d 0 "$USERNAME"
+    if [ "$MUDAR_SENHA_PRIMEIRO_LOGIN" = "yes" ]; then
+        chage -d 0 "$USERNAME"
+    elif [ "$MUDAR_SENHA_PRIMEIRO_LOGIN" = "no" ]; then
+        echo "Usuario não deseja mudar senha, após primeiro login."
+    fi
     echo "Adicionando usuário '$USERNAME' ao grupo sudo para privilégios administrativos..."
     usermod -aG sudo "$USERNAME"
 fi
