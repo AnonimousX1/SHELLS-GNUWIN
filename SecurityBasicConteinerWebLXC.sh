@@ -295,7 +295,7 @@ if id "$USERNAME" &>/dev/null; then
     echo "O usuário '$USERNAME' já existe. Pulando criação."
 else
     useradd -m -s /bin/bash "$USERNAME"
-    echo "$USERNAME:$SENHA_TEMP_INICIAL" | chpasswd
+    echo "$USERNAME:$SENHA_TEMP_INICIAL" | tr -d '\r' | chpasswd
     if [ "$MUDAR_SENHA_PRIMEIRO_LOGIN" = "yes" ]; then
         chage -d 0 "$USERNAME"
     elif [ "$MUDAR_SENHA_PRIMEIRO_LOGIN" = "no" ]; then
