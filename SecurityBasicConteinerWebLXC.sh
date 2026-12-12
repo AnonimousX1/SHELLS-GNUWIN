@@ -1,5 +1,5 @@
 #!/bin/bash
-set -euo pipefail # Aborta o script em caso de erro, variável não declarada ou falha em pipes
+set -euo pipefail # Aborta o script em caso de erro, variavel não declarada ou falha em pipes
 
 #AVISO 0: ESTE SCRIPT FOI TESTADO SOMENTE EM DISTRIBUIÇÕES UBUNTU E DEBIAN.
 #AVISO 1: O Script anterior foi feito por mim, porém este foi feito com auxilio de IA (Gemini)
@@ -87,7 +87,7 @@ if [[ -n "$TIME_ZONE" ]]; then
     timedatectl set-timezone "$TIME_ZONE" || echo "AVISO: O container LXC restringiu a mudança de Timezone. Ignorando."
 fi
 
-# Aplica o servidor NTP customizado se a variável foi preenchida
+# Aplica o servidor NTP customizado se a variavel foi preenchida
 if [[ -n "$SERVER_NTP" ]]; then
     if [[ -f /etc/systemd/timesyncd.conf ]]; then
         echo " -> Definindo servidor NTP para '$SERVER_NTP'..."
